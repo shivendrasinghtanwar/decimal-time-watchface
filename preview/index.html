@@ -4,6 +4,10 @@
 <meta charset="UTF-8" />
 <title>Decimal Time — Local Preview</title>
 <style>
+  @font-face {
+    font-family: 'Cinzel';
+    src: url('fonts/cinzel.ttf') format('truetype');
+  }
   html, body {
     margin: 0;
     height: 100%;
@@ -119,7 +123,7 @@
     </g>
 
     <!-- g_hour_markers -->
-    <g id="g_hour_markers">
+    <g id="g_hour_markers" font-family="Cinzel, serif">
       <text x="225.0" y="67.0" text-anchor="middle" font-size="30" fill="#EEEEEE">X</text>
       <text x="323.7" y="99.1" text-anchor="middle" font-size="30" fill="#EEEEEE">I</text>
       <text x="384.8" y="183.1" text-anchor="middle" font-size="30" fill="#EEEEEE">II</text>
@@ -135,12 +139,12 @@
     <!-- g_hands -->
     <g id="g_hands">
       <g id="g_hand_hour" style="transform-origin: 225px 225px;">
-        <rect x="218" y="117" width="14" height="122" rx="3" ry="3" fill="#FFFFFF" />
-        <rect x="223" y="129" width="4" height="98" rx="2" ry="2" fill="#000000" />
+        <rect x="218" y="105" width="14" height="136" rx="3" ry="3" fill="#FFFFFF" />
+        <rect x="223" y="131" width="4" height="76" rx="2" ry="2" fill="#000000" />
       </g>
       <g id="g_hand_minute" style="transform-origin: 225px 225px;">
         <rect x="220" y="53" width="9" height="192" rx="2" ry="2" fill="#FFFFFF" />
-        <rect x="223" y="67" width="3" height="164" rx="1.5" ry="1.5" fill="#000000" />
+        <rect x="223" y="73" width="3" height="136" rx="1.5" ry="1.5" fill="#000000" />
       </g>
       <g id="g_hand_second" style="transform-origin: 225px 225px;">
         <rect x="224" y="27" width="3" height="224" rx="1.5" ry="1.5" fill="#FF4444" />

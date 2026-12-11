@@ -370,49 +370,49 @@
 
         <Group name="g_hour_markers" x="0" y="0" width="450" height="450">
             <PartText x="185" y="32" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[X]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[X]]></Font></Text>
             </PartText>
             <PartText x="284" y="64" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[I]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[I]]></Font></Text>
             </PartText>
             <PartText x="345" y="148" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[II]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[II]]></Font></Text>
             </PartText>
             <PartText x="345" y="252" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[III]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[III]]></Font></Text>
             </PartText>
             <PartText x="284" y="336" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[IV]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[IV]]></Font></Text>
             </PartText>
             <PartText x="185" y="368" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[V]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[V]]></Font></Text>
             </PartText>
             <PartText x="86" y="336" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[VI]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VI]]></Font></Text>
             </PartText>
             <PartText x="25" y="252" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[VII]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VII]]></Font></Text>
             </PartText>
             <PartText x="25" y="148" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[VIII]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VIII]]></Font></Text>
             </PartText>
             <PartText x="86" y="64" width="80" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="30" color="#EEEEEE"><![CDATA[IX]]></Font></Text>
+                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[IX]]></Font></Text>
             </PartText>
         </Group>
 
         <Group name="g_hands" x="0" y="0" width="450" height="450">
             <Transform target="alpha" value='[CONFIGURATION.layout_style] != "DIGITAL" ? 255 : 0' />
 
-            <Group name="g_hand_hour" x="218" y="117" width="14" height="122" pivotX="0.5" pivotY="0.885246">
+            <Group name="g_hand_hour" x="218" y="105" width="14" height="136" pivotX="0.5" pivotY="0.882353">
                 <Transform target="angle" value="[SECONDS_IN_DAY] / 86400 * 360" />
-                <PartDraw x="0" y="0" width="14" height="122">
-                    <RoundRectangle x="0" y="0" width="14" height="122" cornerRadiusX="3" cornerRadiusY="3">
+                <PartDraw x="0" y="0" width="14" height="136">
+                    <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
                         <Fill color="#FFFFFF" />
                     </RoundRectangle>
                 </PartDraw>
-                <PartDraw x="5" y="12" width="4" height="98">
-                    <RoundRectangle x="0" y="0" width="4" height="98" cornerRadiusX="2" cornerRadiusY="2">
+                <PartDraw x="5" y="26" width="4" height="76">
+                    <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
                         <Fill color="#000000" />
                     </RoundRectangle>
                 </PartDraw>
@@ -425,8 +425,8 @@
                         <Fill color="#FFFFFF" />
                     </RoundRectangle>
                 </PartDraw>
-                <PartDraw x="3" y="14" width="3" height="164">
-                    <RoundRectangle x="0" y="0" width="3" height="164" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                <PartDraw x="3" y="20" width="3" height="136">
+                    <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
                         <Fill color="#000000" />
                     </RoundRectangle>
                 </PartDraw>
