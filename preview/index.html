@@ -146,6 +146,13 @@
       <text x="126.3" y="99.1" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(324, 126.3, 89.1)">IX</text>
     </g>
 
+    <!-- g_date_window -->
+    <g id="g_date_window">
+      <rect x="329" y="211" width="56" height="28" rx="4" ry="4" fill="#555555" />
+      <rect x="331" y="213" width="52" height="24" rx="3" ry="3" fill="#050505" />
+      <text id="txt_date" x="357" y="229" text-anchor="middle" font-size="14" fill="#FFFFFF" font-family="sans-serif">FRI 11</text>
+    </g>
+
     <!-- g_hands -->
     <g id="g_hands">
       <g id="g_hand_hour" style="transform-origin: 225px 225px;">
@@ -201,6 +208,7 @@
   const secondHand = document.getElementById("g_hand_second");
   const txtHM = document.getElementById("txt_hm");
   const txtS = document.getElementById("txt_s");
+  const txtDate = document.getElementById("txt_date");
 
   function pad2(n) {
     return n.toString().padStart(2, "0");
@@ -230,6 +238,9 @@
 
     txtHM.textContent = `${pad2(decHours)}:${pad2(decMinutes)}`;
     txtS.textContent = `.${pad2(decSeconds)}`;
+
+    const dayAbbr = now.toLocaleDateString("en-US", { weekday: "short" });
+    txtDate.textContent = `${dayAbbr} ${now.getDate()}`;
 
     requestAnimationFrame(tick);
   }

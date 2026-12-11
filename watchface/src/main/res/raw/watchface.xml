@@ -422,6 +422,24 @@
             </Group>
         </Group>
 
+        <Group name="g_date_window" x="0" y="0" width="450" height="450">
+            <PartDraw x="329" y="211" width="56" height="28">
+                <RoundRectangle x="0" y="0" width="56" height="28" cornerRadiusX="4" cornerRadiusY="4">
+                    <Fill color="#555555" />
+                </RoundRectangle>
+            </PartDraw>
+            <PartDraw x="331" y="213" width="52" height="24">
+                <RoundRectangle x="0" y="0" width="52" height="24" cornerRadiusX="3" cornerRadiusY="3">
+                    <Fill color="#050505" />
+                </RoundRectangle>
+            </PartDraw>
+            <PartText x="331" y="213" width="52" height="24">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF"><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template></Font>
+                </Text>
+            </PartText>
+        </Group>
+
         <Group name="g_hands" x="0" y="0" width="450" height="450">
             <Transform target="alpha" value='[CONFIGURATION.layout_style] != "DIGITAL" ? 255 : 0' />
 
