@@ -1,0 +1,11 @@
+<WatchFace width="450" height="450">
+    <Scene backgroundColor="#000000">
+        <Group name="g_background" x="0" y="0" width="450" height="450">
+            <PartDraw x="0" y="0" width="450" height="450">
+                <Rectangle x="0" y="0" width="450" height="450">
+                    <Fill color="#101010" />
+                </Rectangle>
+            </PartDraw>
+        </Group>
+    </Scene>
+</WatchFace>
