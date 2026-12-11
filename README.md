@@ -11,15 +11,15 @@ for the full design and
 [`docs/superpowers/plans/2026-12-11-decimal-time-watchface.md`](docs/superpowers/plans/2026-12-11-decimal-time-watchface.md)
 for the implementation plan.
 
-## Customization (in progress — see the plan for status)
+## Customization
 
-1. Color theme (preset palettes)
-2. Red low-light theme (active + ambient)
-3. Seconds visibility
-4. Layout style (analog / digital / both)
-5. Standard-time readout
+1. Layout style (analog / digital / both)
+2. Seconds visibility
+3. Standard-time (12-hour) readout
+4. Color theme (Classic / Ocean / Slate)
 
-Plus a fixed day-date window (Seiko/Rolex-style cutout).
+Plus a fixed day-date window (Seiko/Rolex-style cutout) and ambient
+mode with simplified, dimmed hands, hub and background.
 
 ## Build
 
@@ -52,12 +52,18 @@ Then set it as the active face via the emulator's watch face picker.
 
 ## Sideload onto the Galaxy Watch Ultra
 
-Enable Developer Mode and Wireless Debugging on the watch, then:
+The Galaxy Watch Ultra has no USB port (wireless charging only), so
+ADB over Wi-Fi is the only way to sideload. Enable Developer Mode and
+Wireless Debugging on the watch (Settings → Developer options), then,
+using the pairing code and port the watch's "Wireless debugging"
+screen shows:
 
 ```bash
-adb connect <watch-ip>:<port>
+adb pair <watch-ip>:<pairing-port> <pairing-code>
+adb connect <watch-ip>:<connect-port>
 adb install -r watchface/build/outputs/apk/debug/watchface-debug.apk
 ```
 
-Set it as the active face via long-press on the watch face, and find
-the customization options under Settings for this face.
+Set it as the active face via long-press on the watch face, then tap
+Settings (gear icon) for this face to reach the four customization
+options above.

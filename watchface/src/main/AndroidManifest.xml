@@ -5,6 +5,7 @@
     <!-- hasCode is required to be false for Watch Face Format -->
     <application
         android:label="@string/watch_face_name"
+        android:icon="@drawable/ic_launcher"
         android:hasCode="false">
 
         <meta-data
