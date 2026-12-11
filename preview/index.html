@@ -55,7 +55,7 @@
     transition: opacity 0.5s ease;
   }
   #hand_hour_blade, #hand_hour_lume, #hand_minute_blade, #hand_minute_lume {
-    transition: fill 0.5s ease, stroke 0.5s ease, stroke-width 0.5s ease;
+    transition: fill 0.5s ease;
   }
   .label {
     font-size: 13px;
@@ -256,12 +256,8 @@
     gHourMarkers.style.opacity = ambient ? 0 : 1;
     secondHand.style.opacity = ambient ? 0 : 1;
     hourBlade.setAttribute("fill", ambient ? "#101010" : "#FFFFFF");
-    hourBlade.setAttribute("stroke", ambient ? "#FFFFFF" : "none");
-    hourBlade.setAttribute("stroke-width", ambient ? "1" : "0");
     hourLume.setAttribute("fill", ambient ? "#FFFFFF" : "#000000");
     minuteBlade.setAttribute("fill", ambient ? "#101010" : "#FFFFFF");
-    minuteBlade.setAttribute("stroke", ambient ? "#FFFFFF" : "none");
-    minuteBlade.setAttribute("stroke-width", ambient ? "1" : "0");
     minuteLume.setAttribute("fill", ambient ? "#FFFFFF" : "#000000");
     ambientBtn.textContent = ambient ? "Exit Ambient" : "Enter Ambient";
     ambientBtn.classList.toggle("active", ambient);

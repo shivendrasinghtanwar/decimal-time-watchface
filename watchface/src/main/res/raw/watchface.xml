@@ -437,11 +437,6 @@
                 </Group>
                 <Group name="g_hand_hour_blade_ambient" x="0" y="0" width="14" height="136" alpha="0">
                     <Variant mode="AMBIENT" target="alpha" value="255" />
-                    <PartDraw x="-1" y="-1" width="16" height="138">
-                        <RoundRectangle x="0" y="0" width="16" height="138" cornerRadiusX="4" cornerRadiusY="4">
-                            <Fill color="#FFFFFF" />
-                        </RoundRectangle>
-                    </PartDraw>
                     <PartDraw x="0" y="0" width="14" height="136">
                         <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
                             <Fill color="#101010" />
@@ -478,11 +473,6 @@
                 </Group>
                 <Group name="g_hand_minute_blade_ambient" x="0" y="0" width="9" height="192" alpha="0">
                     <Variant mode="AMBIENT" target="alpha" value="255" />
-                    <PartDraw x="-1" y="-1" width="11" height="194">
-                        <RoundRectangle x="0" y="0" width="11" height="194" cornerRadiusX="3" cornerRadiusY="3">
-                            <Fill color="#FFFFFF" />
-                        </RoundRectangle>
-                    </PartDraw>
                     <PartDraw x="0" y="0" width="9" height="192">
                         <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
                             <Fill color="#101010" />
