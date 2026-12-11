@@ -15,68 +15,462 @@
             </PartDraw>
         </Group>
 
+        <Group name="g_minute_ticks" x="0" y="0" width="450" height="450">
+            <Group name="g_tick_0" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="0.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_1" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="7.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_2" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="14.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_3" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="21.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_4" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="28.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_5" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="36.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_6" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="43.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_7" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="50.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_8" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="57.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_9" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="64.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_10" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="72.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_11" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="79.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_12" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="86.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_13" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="93.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_14" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="100.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_15" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="108.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_16" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="115.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_17" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="122.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_18" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="129.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_19" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="136.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_20" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="144.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_21" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="151.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_22" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="158.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_23" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="165.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_24" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="172.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_25" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="180.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_26" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="187.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_27" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="194.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_28" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="201.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_29" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="208.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_30" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="216.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_31" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="223.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_32" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="230.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_33" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="237.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_34" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="244.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_35" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="252.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_36" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="259.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_37" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="266.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_38" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="273.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_39" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="280.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_40" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="288.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_41" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="295.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_42" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="302.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_43" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="309.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_44" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="316.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_45" x="223" y="3" width="4" height="222" pivotX="0.5" pivotY="1.0" angle="324.0">
+                <PartDraw x="0" y="0" width="4" height="26">
+                    <Rectangle x="0" y="0" width="4" height="26">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_46" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="331.2">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_47" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="338.4">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_48" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="345.6">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_tick_49" x="224" y="3" width="2" height="222" pivotX="0.5" pivotY="1.0" angle="352.8">
+                <PartDraw x="0" y="0" width="2" height="14">
+                    <Rectangle x="0" y="0" width="2" height="14">
+                        <Fill color="#666666" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+        </Group>
+
+        <Group name="g_minute_labels" x="0" y="0" width="450" height="450">
+            <PartText x="203" y="25" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[0]]></Font></Text>
+            </PartText>
+            <PartText x="308" y="59" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[10]]></Font></Text>
+            </PartText>
+            <PartText x="372" y="148" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[20]]></Font></Text>
+            </PartText>
+            <PartText x="372" y="258" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[30]]></Font></Text>
+            </PartText>
+            <PartText x="308" y="347" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[40]]></Font></Text>
+            </PartText>
+            <PartText x="203" y="381" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[50]]></Font></Text>
+            </PartText>
+            <PartText x="98" y="347" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[60]]></Font></Text>
+            </PartText>
+            <PartText x="34" y="258" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[70]]></Font></Text>
+            </PartText>
+            <PartText x="34" y="148" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[80]]></Font></Text>
+            </PartText>
+            <PartText x="98" y="59" width="44" height="44">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="20" color="#888888"><![CDATA[90]]></Font></Text>
+            </PartText>
+        </Group>
+
         <Group name="g_hour_markers" x="0" y="0" width="450" height="450">
-            <PartText x="200" y="5" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[0]]></Font></Text>
+            <PartText x="197" y="62" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[0]]></Font></Text>
             </PartText>
-            <PartText x="315" y="42" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[1]]></Font></Text>
+            <PartText x="276" y="88" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[1]]></Font></Text>
             </PartText>
-            <PartText x="386" y="140" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[2]]></Font></Text>
+            <PartText x="325" y="155" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[2]]></Font></Text>
             </PartText>
-            <PartText x="386" y="260" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[3]]></Font></Text>
+            <PartText x="325" y="239" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[3]]></Font></Text>
             </PartText>
-            <PartText x="315" y="358" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[4]]></Font></Text>
+            <PartText x="276" y="306" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[4]]></Font></Text>
             </PartText>
-            <PartText x="200" y="395" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[5]]></Font></Text>
+            <PartText x="197" y="332" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[5]]></Font></Text>
             </PartText>
-            <PartText x="85" y="358" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[6]]></Font></Text>
+            <PartText x="118" y="306" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[6]]></Font></Text>
             </PartText>
-            <PartText x="15" y="260" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[7]]></Font></Text>
+            <PartText x="69" y="239" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[7]]></Font></Text>
             </PartText>
-            <PartText x="15" y="140" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[8]]></Font></Text>
+            <PartText x="69" y="155" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[8]]></Font></Text>
             </PartText>
-            <PartText x="85" y="42" width="50" height="50">
-                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[9]]></Font></Text>
+            <PartText x="118" y="88" width="56" height="56">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="36" color="#EEEEEE"><![CDATA[9]]></Font></Text>
             </PartText>
         </Group>
 
         <Group name="g_hands" x="0" y="0" width="450" height="450">
             <Transform target="alpha" value='[CONFIGURATION.layout_style] != "DIGITAL" ? 255 : 0' />
 
-            <Group name="g_hand_hour" x="217" y="80" width="16" height="145" pivotX="0.5" pivotY="1.0">
+            <Group name="g_hand_hour" x="218" y="130" width="14" height="110" pivotX="0.5" pivotY="0.863636">
                 <Transform target="angle" value="[SECONDS_IN_DAY] / 86400 * 360" />
-                <PartDraw x="0" y="0" width="16" height="145">
-                    <Rectangle x="0" y="0" width="16" height="145">
+                <PartDraw x="0" y="0" width="14" height="110">
+                    <RoundRectangle x="0" y="0" width="14" height="110" cornerRadiusX="7" cornerRadiusY="7">
                         <Fill color="#FFFFFF" />
-                    </Rectangle>
+                    </RoundRectangle>
                 </PartDraw>
             </Group>
 
-            <Group name="g_hand_minute" x="220" y="51" width="10" height="174" pivotX="0.5" pivotY="1.0">
+            <Group name="g_hand_minute" x="220" y="107" width="9" height="136" pivotX="0.5" pivotY="0.867647">
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 8640) / 8640 * 360" />
-                <PartDraw x="0" y="0" width="10" height="174">
-                    <Rectangle x="0" y="0" width="10" height="174">
+                <PartDraw x="0" y="0" width="9" height="136">
+                    <RoundRectangle x="0" y="0" width="9" height="136" cornerRadiusX="4.5" cornerRadiusY="4.5">
                         <Fill color="#FFFFFF" />
-                    </Rectangle>
+                    </RoundRectangle>
                 </PartDraw>
             </Group>
 
-            <Group name="g_hand_second" x="223" y="36" width="4" height="189" pivotX="0.5" pivotY="1.0">
+            <Group name="g_hand_second" x="224" y="100" width="3" height="150" pivotX="0.5" pivotY="0.833333">
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 86.4) / 86.4 * 360" />
-                <PartDraw x="0" y="0" width="4" height="189">
-                    <Rectangle x="0" y="0" width="4" height="189">
+                <PartDraw x="0" y="0" width="3" height="150">
+                    <RoundRectangle x="0" y="0" width="3" height="150" cornerRadiusX="1.5" cornerRadiusY="1.5">
                         <Fill color="#FF4444" />
-                    </Rectangle>
+                    </RoundRectangle>
                 </PartDraw>
             </Group>
+        </Group>
+
+        <Group name="g_hub" x="217" y="217" width="16" height="16">
+            <PartDraw x="0" y="0" width="16" height="16">
+                <Ellipse x="0" y="0" width="16" height="16">
+                    <Fill color="#FF4444" />
+                </Ellipse>
+            </PartDraw>
         </Group>
 
         <Group name="g_digital" x="0" y="0" width="450" height="450">
