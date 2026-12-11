@@ -134,16 +134,16 @@
 
     <!-- g_hour_markers -->
     <g id="g_hour_markers" font-family="Cinzel, serif" font-weight="600">
-      <text x="225.0" y="67.0" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(0, 225.0, 57.0)">X</text>
-      <text x="323.7" y="99.1" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(36, 323.7, 89.1)">I</text>
-      <text x="384.8" y="183.1" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(72, 384.8, 173.1)">II</text>
-      <text x="384.8" y="286.9" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(108, 384.8, 276.9)">III</text>
-      <text x="323.7" y="370.9" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(324, 323.7, 360.9)">IV</text>
-      <text x="225.0" y="403.0" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(0, 225.0, 393.0)">V</text>
-      <text x="126.3" y="370.9" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(36, 126.3, 360.9)">VI</text>
-      <text x="65.2" y="286.9" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(72, 65.2, 276.9)">VII</text>
-      <text x="65.2" y="183.1" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(108, 65.2, 173.1)">VIII</text>
-      <text x="126.3" y="99.1" text-anchor="middle" font-size="30" fill="#EEEEEE" transform="rotate(324, 126.3, 89.1)">IX</text>
+      <text x="225.0" y="67.0" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(0, 225.0, 57.0)">X</text>
+      <text x="323.7" y="99.1" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(36, 323.7, 89.1)">I</text>
+      <text x="384.8" y="183.1" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(72, 384.8, 173.1)">II</text>
+      <text x="384.8" y="286.9" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(108, 384.8, 276.9)">III</text>
+      <text x="323.7" y="370.9" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(324, 323.7, 360.9)">IV</text>
+      <text x="225.0" y="403.0" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(0, 225.0, 393.0)">V</text>
+      <text x="126.3" y="370.9" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(36, 126.3, 360.9)">VI</text>
+      <text x="65.2" y="286.9" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(72, 65.2, 276.9)">VII</text>
+      <text x="65.2" y="183.1" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(108, 65.2, 173.1)">VIII</text>
+      <text x="126.3" y="99.1" text-anchor="middle" font-size="30" fill="#D4AF37" transform="rotate(324, 126.3, 89.1)">IX</text>
     </g>
 
     <!-- g_date_window -->
@@ -262,7 +262,10 @@
     const dayAbbr = now.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
     txtDate.textContent = `${dayAbbr} ${now.getDate()}`;
 
-    txtStandard.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+    const h24 = now.getHours();
+    const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+    const ampm = h24 < 12 ? "AM" : "PM";
+    txtStandard.textContent = `${pad2(h12)}:${pad2(now.getMinutes())} ${ampm}`;
 
     requestAnimationFrame(tick);
   }
