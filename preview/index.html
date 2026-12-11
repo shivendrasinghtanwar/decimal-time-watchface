@@ -47,6 +47,16 @@
     border-color: #4a90d9;
     color: #fff;
   }
+  button.ambient-toggle.active {
+    background: #666;
+    border-color: #666;
+  }
+  #g_hour_markers, #g_hand_second {
+    transition: opacity 0.5s ease;
+  }
+  #hand_hour_blade, #hand_hour_lume, #hand_minute_blade, #hand_minute_lume {
+    transition: fill 0.5s ease;
+  }
   .label {
     font-size: 13px;
     color: #888;
@@ -139,12 +149,12 @@
     <!-- g_hands -->
     <g id="g_hands">
       <g id="g_hand_hour" style="transform-origin: 225px 225px;">
-        <rect x="218" y="105" width="14" height="136" rx="3" ry="3" fill="#FFFFFF" />
-        <rect x="223" y="131" width="4" height="76" rx="2" ry="2" fill="#000000" />
+        <rect id="hand_hour_blade" x="218" y="105" width="14" height="136" rx="3" ry="3" fill="#FFFFFF" />
+        <rect id="hand_hour_lume" x="223" y="131" width="4" height="76" rx="2" ry="2" fill="#000000" />
       </g>
       <g id="g_hand_minute" style="transform-origin: 225px 225px;">
-        <rect x="220" y="53" width="9" height="192" rx="2" ry="2" fill="#FFFFFF" />
-        <rect x="223" y="73" width="3" height="136" rx="1.5" ry="1.5" fill="#000000" />
+        <rect id="hand_minute_blade" x="220" y="53" width="9" height="192" rx="2" ry="2" fill="#FFFFFF" />
+        <rect id="hand_minute_lume" x="223" y="73" width="3" height="136" rx="1.5" ry="1.5" fill="#000000" />
       </g>
       <g id="g_hand_second" style="transform-origin: 225px 225px;">
         <rect x="224" y="27" width="3" height="224" rx="1.5" ry="1.5" fill="#FF4444" />
@@ -168,11 +178,16 @@
     <button data-mode="DIGITAL">Digital</button>
     <button data-mode="BOTH">Both</button>
   </div>
+  <div class="controls">
+    <button id="ambient-toggle" class="ambient-toggle">Enter Ambient</button>
+  </div>
   <div class="note">
     10 decimal hours/day · 100 decimal minutes/hour · 100 decimal seconds/minute.
     Hands use the same angle formulas as <code>watchface.xml</code>:
     hour = SECONDS_IN_DAY/86400·360, minute = (SECONDS_IN_DAY mod 8640)/8640·360,
-    second = (SECONDS_IN_DAY mod 86.4)/86.4·360.
+    second = (SECONDS_IN_DAY mod 86.4)/86.4·360.<br/>
+    Ambient: hour markers and second hand fade out, hand blade/lume colors invert —
+    mirrors the <code>&lt;Variant mode="AMBIENT"&gt;</code> overrides in <code>watchface.xml</code>.
   </div>
 </div>
 
@@ -229,7 +244,32 @@
     });
   });
 
+  const gHourMarkers = document.getElementById("g_hour_markers");
+  const hourBlade = document.getElementById("hand_hour_blade");
+  const hourLume = document.getElementById("hand_hour_lume");
+  const minuteBlade = document.getElementById("hand_minute_blade");
+  const minuteLume = document.getElementById("hand_minute_lume");
+  const ambientBtn = document.getElementById("ambient-toggle");
+  let ambient = false;
+
+  function applyAmbient() {
+    gHourMarkers.style.opacity = ambient ? 0 : 1;
+    secondHand.style.opacity = ambient ? 0 : 1;
+    hourBlade.setAttribute("fill", ambient ? "#000000" : "#FFFFFF");
+    hourLume.setAttribute("fill", ambient ? "#FFFFFF" : "#000000");
+    minuteBlade.setAttribute("fill", ambient ? "#000000" : "#FFFFFF");
+    minuteLume.setAttribute("fill", ambient ? "#FFFFFF" : "#000000");
+    ambientBtn.textContent = ambient ? "Exit Ambient" : "Enter Ambient";
+    ambientBtn.classList.toggle("active", ambient);
+  }
+
+  ambientBtn.addEventListener("click", () => {
+    ambient = !ambient;
+    applyAmbient();
+  });
+
   applyVisibility();
+  applyAmbient();
   requestAnimationFrame(tick);
 </script>
 </body>

@@ -368,7 +368,8 @@
             </Group>
         </Group>
 
-        <Group name="g_hour_markers" x="0" y="0" width="450" height="450">
+        <Group name="g_hour_markers" x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <Group name="g_hm_0" x="185" y="32" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="0">
                 <PartText x="0" y="0" width="80" height="50">
                     <Text align="CENTER"><Font family="cinzel" size="30" weight="SEMI_BOLD" color="#EEEEEE"><![CDATA[X]]></Font></Text>
@@ -426,33 +427,78 @@
 
             <Group name="g_hand_hour" x="218" y="105" width="14" height="136" pivotX="0.5" pivotY="0.882353">
                 <Transform target="angle" value="[SECONDS_IN_DAY] / 86400 * 360" />
-                <PartDraw x="0" y="0" width="14" height="136">
-                    <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
-                        <Fill color="#FFFFFF" />
-                    </RoundRectangle>
-                </PartDraw>
-                <PartDraw x="5" y="26" width="4" height="76">
-                    <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
-                        <Fill color="#000000" />
-                    </RoundRectangle>
-                </PartDraw>
+                <Group name="g_hand_hour_blade_active" x="0" y="0" width="14" height="136" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartDraw x="0" y="0" width="14" height="136">
+                        <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
+                            <Fill color="#FFFFFF" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+                <Group name="g_hand_hour_blade_ambient" x="0" y="0" width="14" height="136" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255" />
+                    <PartDraw x="0" y="0" width="14" height="136">
+                        <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
+                            <Fill color="#000000" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+                <Group name="g_hand_hour_lume_active" x="5" y="26" width="4" height="76" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartDraw x="0" y="0" width="4" height="76">
+                        <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#000000" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+                <Group name="g_hand_hour_lume_ambient" x="5" y="26" width="4" height="76" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255" />
+                    <PartDraw x="0" y="0" width="4" height="76">
+                        <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#FFFFFF" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
             </Group>
 
             <Group name="g_hand_minute" x="220" y="53" width="9" height="192" pivotX="0.5" pivotY="0.895833">
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 8640) / 8640 * 360" />
-                <PartDraw x="0" y="0" width="9" height="192">
-                    <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
-                        <Fill color="#FFFFFF" />
-                    </RoundRectangle>
-                </PartDraw>
-                <PartDraw x="3" y="20" width="3" height="136">
-                    <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Fill color="#000000" />
-                    </RoundRectangle>
-                </PartDraw>
+                <Group name="g_hand_minute_blade_active" x="0" y="0" width="9" height="192" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartDraw x="0" y="0" width="9" height="192">
+                        <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#FFFFFF" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+                <Group name="g_hand_minute_blade_ambient" x="0" y="0" width="9" height="192" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255" />
+                    <PartDraw x="0" y="0" width="9" height="192">
+                        <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
+                            <Fill color="#000000" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+                <Group name="g_hand_minute_lume_active" x="3" y="20" width="3" height="136" alpha="255">
+                    <Variant mode="AMBIENT" target="alpha" value="0" />
+                    <PartDraw x="0" y="0" width="3" height="136">
+                        <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <Fill color="#000000" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
+                <Group name="g_hand_minute_lume_ambient" x="3" y="20" width="3" height="136" alpha="0">
+                    <Variant mode="AMBIENT" target="alpha" value="255" />
+                    <PartDraw x="0" y="0" width="3" height="136">
+                        <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
+                            <Fill color="#FFFFFF" />
+                        </RoundRectangle>
+                    </PartDraw>
+                </Group>
             </Group>
 
-            <Group name="g_hand_second" x="224" y="27" width="3" height="224" pivotX="0.5" pivotY="0.883929">
+            <Group name="g_hand_second" x="224" y="27" width="3" height="224" pivotX="0.5" pivotY="0.883929" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 86.4) / 86.4 * 360" />
                 <PartDraw x="0" y="0" width="3" height="224">
                     <RoundRectangle x="0" y="0" width="3" height="224" cornerRadiusX="1.5" cornerRadiusY="1.5">
