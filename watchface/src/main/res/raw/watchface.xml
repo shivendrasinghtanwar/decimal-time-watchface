@@ -7,12 +7,17 @@
         </ListConfiguration>
         <BooleanConfiguration id="show_seconds" displayName="Show Seconds" defaultValue="TRUE" />
         <BooleanConfiguration id="show_standard_time" displayName="Standard Time" defaultValue="FALSE" />
+        <ColorConfiguration id="color_theme" displayName="Color Theme" defaultValue="0">
+            <ColorOption id="0" displayName="Classic" colors="#101010 #FFFFFF #FF4444" />
+            <ColorOption id="1" displayName="Ocean" colors="#0A1A24 #CFEFFF #00BCD4" />
+            <ColorOption id="2" displayName="Slate" colors="#1C1C1C #E0E0E0 #9E9E9E" />
+        </ColorConfiguration>
     </UserConfigurations>
     <Scene backgroundColor="#000000">
         <Group name="g_background" x="0" y="0" width="450" height="450">
             <PartDraw x="0" y="0" width="450" height="450">
                 <Rectangle x="0" y="0" width="450" height="450">
-                    <Fill color="#101010" />
+                    <Fill color="[CONFIGURATION.color_theme.0]" />
                 </Rectangle>
             </PartDraw>
         </Group>
@@ -428,7 +433,7 @@
             <Variant mode="AMBIENT" target="alpha" value="0" />
             <PartDraw x="329" y="211" width="56" height="28">
                 <RoundRectangle x="0" y="0" width="56" height="28" cornerRadiusX="4" cornerRadiusY="4">
-                    <Fill color="#555555" />
+                    <Fill color="[CONFIGURATION.color_theme.2]" />
                 </RoundRectangle>
             </PartDraw>
             <PartDraw x="331" y="213" width="52" height="24">
@@ -438,7 +443,7 @@
             </PartDraw>
             <PartText x="331" y="213" width="52" height="24">
                 <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF"><Template>%s %s<Parameter expression='[DAY_OF_WEEK] == 1 ? "SUN" : [DAY_OF_WEEK] == 2 ? "MON" : [DAY_OF_WEEK] == 3 ? "TUE" : [DAY_OF_WEEK] == 4 ? "WED" : [DAY_OF_WEEK] == 5 ? "THU" : [DAY_OF_WEEK] == 6 ? "FRI" : "SAT"' /><Parameter expression="[DAY]" /></Template></Font>
+                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s %s<Parameter expression='[DAY_OF_WEEK] == 1 ? "SUN" : [DAY_OF_WEEK] == 2 ? "MON" : [DAY_OF_WEEK] == 3 ? "TUE" : [DAY_OF_WEEK] == 4 ? "WED" : [DAY_OF_WEEK] == 5 ? "THU" : [DAY_OF_WEEK] == 6 ? "FRI" : "SAT"' /><Parameter expression="[DAY]" /></Template></Font>
                 </Text>
             </PartText>
         </Group>
@@ -452,7 +457,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <PartDraw x="0" y="0" width="14" height="136">
                         <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
-                            <Fill color="#FFFFFF" />
+                            <Fill color="[CONFIGURATION.color_theme.1]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -460,7 +465,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="255" />
                     <PartDraw x="0" y="0" width="14" height="136">
                         <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
-                            <Fill color="#101010" />
+                            <Fill color="[CONFIGURATION.color_theme.0]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -476,7 +481,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="255" />
                     <PartDraw x="0" y="0" width="4" height="76">
                         <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="#FFFFFF" />
+                            <Fill color="[CONFIGURATION.color_theme.1]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -488,7 +493,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <PartDraw x="0" y="0" width="9" height="192">
                         <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="#FFFFFF" />
+                            <Fill color="[CONFIGURATION.color_theme.1]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -496,7 +501,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="255" />
                     <PartDraw x="0" y="0" width="9" height="192">
                         <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="#101010" />
+                            <Fill color="[CONFIGURATION.color_theme.0]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -512,7 +517,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="255" />
                     <PartDraw x="0" y="0" width="3" height="136">
                         <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                            <Fill color="#FFFFFF" />
+                            <Fill color="[CONFIGURATION.color_theme.1]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -524,7 +529,7 @@
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 86.4) / 86.4 * 360" />
                 <PartDraw x="0" y="0" width="3" height="224">
                     <RoundRectangle x="0" y="0" width="3" height="224" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                        <Fill color="#FF4444" />
+                        <Fill color="[CONFIGURATION.color_theme.2]" />
                     </RoundRectangle>
                 </PartDraw>
             </Group>
@@ -533,7 +538,7 @@
         <Group name="g_hub" x="217" y="217" width="16" height="16">
             <PartDraw x="0" y="0" width="16" height="16">
                 <Ellipse x="0" y="0" width="16" height="16">
-                    <Fill color="#FF4444" />
+                    <Fill color="[CONFIGURATION.color_theme.2]" />
                 </Ellipse>
             </PartDraw>
         </Group>
@@ -543,7 +548,7 @@
 
             <PartText x="75" y="268" width="300" height="80">
                 <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="56" color="#FFFFFF"><Template>%s:%s<Parameter expression='numberFormat("00", floor([SECONDS_IN_DAY] / 8640))' /><Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 8640) / 86.4))' /></Template></Font>
+                    <Font family="SYNC_TO_DEVICE" size="56" color="[CONFIGURATION.color_theme.1]"><Template>%s:%s<Parameter expression='numberFormat("00", floor([SECONDS_IN_DAY] / 8640))' /><Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 8640) / 86.4))' /></Template></Font>
                 </Text>
             </PartText>
 
@@ -551,7 +556,7 @@
                 <Transform target="alpha" value='[CONFIGURATION.show_seconds] == "TRUE" ? 255 : 0' />
                 <PartText x="150" y="328" width="150" height="50">
                     <Text align="CENTER">
-                        <Font family="SYNC_TO_DEVICE" size="32" color="#FFFFFF"><Template>.%s<Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 86.4) / 0.864))' /></Template></Font>
+                        <Font family="SYNC_TO_DEVICE" size="32" color="[CONFIGURATION.color_theme.1]"><Template>.%s<Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 86.4) / 0.864))' /></Template></Font>
                     </Text>
                 </PartText>
             </Group>
