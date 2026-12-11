@@ -8,6 +8,7 @@
 
     <string name="config_show_seconds">Show Seconds</string>
     <string name="config_show_standard_time">Standard Time</string>
+    <string name="config_time_format_24h">24-Hour Format</string>
 
     <string name="config_color_theme">Color Theme</string>
     <string name="config_color_theme_classic">Classic</string>
