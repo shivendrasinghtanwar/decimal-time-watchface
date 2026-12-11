@@ -566,7 +566,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <PartDraw x="0" y="0" width="4" height="76">
                         <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="#000000" />
+                            <Fill color="[CONFIGURATION.color_theme.0]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
@@ -594,7 +594,7 @@
                     <Variant mode="AMBIENT" target="alpha" value="0" />
                     <PartDraw x="0" y="0" width="3" height="136">
                         <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                            <Fill color="#000000" />
+                            <Fill color="[CONFIGURATION.color_theme.0]" />
                         </RoundRectangle>
                     </PartDraw>
                 </Group>
