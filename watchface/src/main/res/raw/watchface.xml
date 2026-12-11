@@ -1,4 +1,11 @@
 <WatchFace width="450" height="450">
+    <UserConfigurations>
+        <ListConfiguration id="layout_style" displayName="Layout" defaultValue="ANALOG">
+            <ListOption id="ANALOG" displayName="Analog" />
+            <ListOption id="DIGITAL" displayName="Digital" />
+            <ListOption id="BOTH" displayName="Both" />
+        </ListConfiguration>
+    </UserConfigurations>
     <Scene backgroundColor="#000000">
         <Group name="g_background" x="0" y="0" width="450" height="450">
             <PartDraw x="0" y="0" width="450" height="450">
@@ -6,6 +13,88 @@
                     <Fill color="#101010" />
                 </Rectangle>
             </PartDraw>
+        </Group>
+
+        <Group name="g_hour_markers" x="0" y="0" width="450" height="450">
+            <PartText x="200" y="5" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[0]]></Font></Text>
+            </PartText>
+            <PartText x="315" y="42" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[1]]></Font></Text>
+            </PartText>
+            <PartText x="386" y="140" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[2]]></Font></Text>
+            </PartText>
+            <PartText x="386" y="260" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[3]]></Font></Text>
+            </PartText>
+            <PartText x="315" y="358" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[4]]></Font></Text>
+            </PartText>
+            <PartText x="200" y="395" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[5]]></Font></Text>
+            </PartText>
+            <PartText x="85" y="358" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[6]]></Font></Text>
+            </PartText>
+            <PartText x="15" y="260" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[7]]></Font></Text>
+            </PartText>
+            <PartText x="15" y="140" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[8]]></Font></Text>
+            </PartText>
+            <PartText x="85" y="42" width="50" height="50">
+                <Text align="CENTER"><Font family="SYNC_TO_DEVICE" size="32" color="#AAAAAA"><![CDATA[9]]></Font></Text>
+            </PartText>
+        </Group>
+
+        <Group name="g_hands" x="0" y="0" width="450" height="450">
+            <Transform target="alpha" value='[CONFIGURATION.layout_style] != "DIGITAL" ? 255 : 0' />
+
+            <Group name="g_hand_hour" x="217" y="80" width="16" height="145" pivotX="0.5" pivotY="1.0">
+                <Transform target="angle" value="[SECONDS_IN_DAY] / 86400 * 360" />
+                <PartDraw x="0" y="0" width="16" height="145">
+                    <Rectangle x="0" y="0" width="16" height="145">
+                        <Fill color="#FFFFFF" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+
+            <Group name="g_hand_minute" x="220" y="51" width="10" height="174" pivotX="0.5" pivotY="1.0">
+                <Transform target="angle" value="([SECONDS_IN_DAY] % 8640) / 8640 * 360" />
+                <PartDraw x="0" y="0" width="10" height="174">
+                    <Rectangle x="0" y="0" width="10" height="174">
+                        <Fill color="#FFFFFF" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+
+            <Group name="g_hand_second" x="223" y="36" width="4" height="189" pivotX="0.5" pivotY="1.0">
+                <Transform target="angle" value="([SECONDS_IN_DAY] % 86.4) / 86.4 * 360" />
+                <PartDraw x="0" y="0" width="4" height="189">
+                    <Rectangle x="0" y="0" width="4" height="189">
+                        <Fill color="#FF4444" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+        </Group>
+
+        <Group name="g_digital" x="0" y="0" width="450" height="450">
+            <Transform target="alpha" value='[CONFIGURATION.layout_style] != "ANALOG" ? 255 : 0' />
+
+            <PartText x="75" y="268" width="300" height="80">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="56" color="#FFFFFF"><Template>%s:%s<Parameter expression='numberFormat("00", floor([SECONDS_IN_DAY] / 8640))' /><Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 8640) / 86.4))' /></Template></Font>
+                </Text>
+            </PartText>
+
+            <Group name="g_digital_seconds" x="0" y="0" width="450" height="450">
+                <PartText x="150" y="328" width="150" height="50">
+                    <Text align="CENTER">
+                        <Font family="SYNC_TO_DEVICE" size="32" color="#FFFFFF"><Template>.%s<Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 86.4) / 0.864))' /></Template></Font>
+                    </Text>
+                </PartText>
+            </Group>
         </Group>
     </Scene>
 </WatchFace>

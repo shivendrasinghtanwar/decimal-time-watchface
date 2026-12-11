@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Decimal Time — Local Preview</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    color: #eee;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  svg {
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px #333, 0 10px 40px rgba(0,0,0,0.6);
+  }
+  .controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  button {
+    background: #2a2a2a;
+    color: #eee;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button.active {
+    background: #4a90d9;
+    border-color: #4a90d9;
+    color: #fff;
+  }
+  .label {
+    font-size: 13px;
+    color: #888;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .note {
+    font-size: 12px;
+    color: #666;
+    max-width: 450px;
+    text-align: center;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">layout_style preview — not the real watch renderer, same formulas</div>
+  <svg id="face" viewBox="0 0 450 450" width="450" height="450">
+    <circle cx="225" cy="225" r="225" fill="#101010" />
+
+    <!-- g_hour_markers -->
+    <g id="g_hour_markers" font-family="sans-serif" font-size="32" fill="#AAAAAA" text-anchor="middle">
+      <text x="225" y="42">0</text>
+      <text x="339.6" y="79.2">1</text>
+      <text x="410.5" y="176.7">2</text>
+      <text x="410.5" y="297.3">3</text>
+      <text x="339.6" y="394.8">4</text>
+      <text x="225" y="432">5</text>
+      <text x="110.4" y="394.8">6</text>
+      <text x="39.5" y="297.3">7</text>
+      <text x="39.5" y="176.7">8</text>
+      <text x="110.4" y="79.2">9</text>
+    </g>
+
+    <!-- g_hands -->
+    <g id="g_hands">
+      <g id="g_hand_hour" style="transform-origin: 225px 225px;">
+        <rect x="217" y="80" width="16" height="145" fill="#FFFFFF" />
+      </g>
+      <g id="g_hand_minute" style="transform-origin: 225px 225px;">
+        <rect x="220" y="51" width="10" height="174" fill="#FFFFFF" />
+      </g>
+      <g id="g_hand_second" style="transform-origin: 225px 225px;">
+        <rect x="223" y="36" width="4" height="189" fill="#FF4444" />
+      </g>
+    </g>
+
+    <!-- g_digital -->
+    <g id="g_digital">
+      <text id="txt_hm" x="225" y="320" text-anchor="middle"
+            font-size="56" fill="#FFFFFF" font-family="sans-serif">00:00</text>
+      <text id="txt_s" x="225" y="362" text-anchor="middle"
+            font-size="32" fill="#FFFFFF" font-family="sans-serif">.00</text>
+    </g>
+  </svg>
+
+  <div class="controls">
+    <button data-mode="ANALOG" class="active">Analog</button>
+    <button data-mode="DIGITAL">Digital</button>
+    <button data-mode="BOTH">Both</button>
+  </div>
+  <div class="note">
+    10 decimal hours/day · 100 decimal minutes/hour · 100 decimal seconds/minute.
+    Hands use the same angle formulas as <code>watchface.xml</code>:
+    hour = SECONDS_IN_DAY/86400·360, minute = (SECONDS_IN_DAY mod 8640)/8640·360,
+    second = (SECONDS_IN_DAY mod 86.4)/86.4·360.
+  </div>
+</div>
+
+<script>
+  let layoutStyle = "ANALOG";
+
+  const gHands = document.getElementById("g_hands");
+  const gDigital = document.getElementById("g_digital");
+  const hourHand = document.getElementById("g_hand_hour");
+  const minuteHand = document.getElementById("g_hand_minute");
+  const secondHand = document.getElementById("g_hand_second");
+  const txtHM = document.getElementById("txt_hm");
+  const txtS = document.getElementById("txt_s");
+
+  function pad2(n) {
+    return n.toString().padStart(2, "0");
+  }
+
+  function applyVisibility() {
+    gHands.style.opacity = layoutStyle !== "DIGITAL" ? 1 : 0;
+    gDigital.style.opacity = layoutStyle !== "ANALOG" ? 1 : 0;
+  }
+
+  function tick() {
+    const now = new Date();
+    const secondsInDay = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds()
+      + now.getMilliseconds() / 1000;
+
+    const hourAngle = (secondsInDay / 86400) * 360;
+    const minuteAngle = ((secondsInDay % 8640) / 8640) * 360;
+    const secondAngle = ((secondsInDay % 86.4) / 86.4) * 360;
+
+    hourHand.style.transform = `rotate(${hourAngle}deg)`;
+    minuteHand.style.transform = `rotate(${minuteAngle}deg)`;
+    secondHand.style.transform = `rotate(${secondAngle}deg)`;
+
+    const decHours = Math.floor(secondsInDay / 8640);
+    const decMinutes = Math.floor((secondsInDay % 8640) / 86.4);
+    const decSeconds = Math.floor((secondsInDay % 86.4) / 0.864);
+
+    txtHM.textContent = `${pad2(decHours)}:${pad2(decMinutes)}`;
+    txtS.textContent = `.${pad2(decSeconds)}`;
+
+    requestAnimationFrame(tick);
+  }
+
+  document.querySelectorAll("button[data-mode]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      layoutStyle = btn.dataset.mode;
+      document.querySelectorAll("button[data-mode]").forEach((b) =>
+        b.classList.toggle("active", b === btn)
+      );
+      applyVisibility();
+    });
+  });
+
+  applyVisibility();
+  requestAnimationFrame(tick);
+</script>
+</body>
+</html>
