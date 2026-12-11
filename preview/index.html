@@ -51,7 +51,7 @@
     background: #666;
     border-color: #666;
   }
-  #g_hour_markers, #g_hand_second {
+  #g_hour_markers, #g_hand_second, #g_date_window {
     transition: opacity 0.5s ease;
   }
   #hand_hour_blade, #hand_hour_lume, #hand_minute_blade, #hand_minute_lume {
@@ -239,7 +239,7 @@
     txtHM.textContent = `${pad2(decHours)}:${pad2(decMinutes)}`;
     txtS.textContent = `.${pad2(decSeconds)}`;
 
-    const dayAbbr = now.toLocaleDateString("en-US", { weekday: "short" });
+    const dayAbbr = now.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
     txtDate.textContent = `${dayAbbr} ${now.getDate()}`;
 
     requestAnimationFrame(tick);
@@ -256,6 +256,7 @@
   });
 
   const gHourMarkers = document.getElementById("g_hour_markers");
+  const gDateWindow = document.getElementById("g_date_window");
   const hourBlade = document.getElementById("hand_hour_blade");
   const hourLume = document.getElementById("hand_hour_lume");
   const minuteBlade = document.getElementById("hand_minute_blade");
@@ -265,6 +266,7 @@
 
   function applyAmbient() {
     gHourMarkers.style.opacity = ambient ? 0 : 1;
+    gDateWindow.style.opacity = ambient ? 0 : 1;
     secondHand.style.opacity = ambient ? 0 : 1;
     hourBlade.setAttribute("fill", ambient ? "#101010" : "#FFFFFF");
     hourLume.setAttribute("fill", ambient ? "#FFFFFF" : "#000000");

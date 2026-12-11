@@ -422,7 +422,8 @@
             </Group>
         </Group>
 
-        <Group name="g_date_window" x="0" y="0" width="450" height="450">
+        <Group name="g_date_window" x="0" y="0" width="450" height="450" alpha="255">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <PartDraw x="329" y="211" width="56" height="28">
                 <RoundRectangle x="0" y="0" width="56" height="28" cornerRadiusX="4" cornerRadiusY="4">
                     <Fill color="#555555" />
@@ -435,7 +436,7 @@
             </PartDraw>
             <PartText x="331" y="213" width="52" height="24">
                 <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF"><Template>%s %s<Parameter expression="[DAY_OF_WEEK_S]" /><Parameter expression="[DAY]" /></Template></Font>
+                    <Font family="SYNC_TO_DEVICE" size="14" color="#FFFFFF"><Template>%s %s<Parameter expression='[DAY_OF_WEEK] == 1 ? "SUN" : [DAY_OF_WEEK] == 2 ? "MON" : [DAY_OF_WEEK] == 3 ? "TUE" : [DAY_OF_WEEK] == 4 ? "WED" : [DAY_OF_WEEK] == 5 ? "THU" : [DAY_OF_WEEK] == 6 ? "FRI" : "SAT"' /><Parameter expression="[DAY]" /></Template></Font>
                 </Text>
             </PartText>
         </Group>
