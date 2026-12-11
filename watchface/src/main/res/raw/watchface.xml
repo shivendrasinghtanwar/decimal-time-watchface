@@ -5,6 +5,8 @@
             <ListOption id="DIGITAL" displayName="Digital" />
             <ListOption id="BOTH" displayName="Both" />
         </ListConfiguration>
+        <BooleanConfiguration id="show_seconds" displayName="Show Seconds" defaultValue="TRUE" />
+        <BooleanConfiguration id="show_standard_time" displayName="Standard Time" defaultValue="FALSE" />
     </UserConfigurations>
     <Scene backgroundColor="#000000">
         <Group name="g_background" x="0" y="0" width="450" height="450">
@@ -518,6 +520,7 @@
 
             <Group name="g_hand_second" x="224" y="27" width="3" height="224" pivotX="0.5" pivotY="0.883929" alpha="255">
                 <Variant mode="AMBIENT" target="alpha" value="0" />
+                <Transform target="alpha" value='[CONFIGURATION.show_seconds] == "TRUE" ? 255 : 0' />
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 86.4) / 86.4 * 360" />
                 <PartDraw x="0" y="0" width="3" height="224">
                     <RoundRectangle x="0" y="0" width="3" height="224" cornerRadiusX="1.5" cornerRadiusY="1.5">
@@ -544,13 +547,23 @@
                 </Text>
             </PartText>
 
-            <Group name="g_digital_seconds" x="0" y="0" width="450" height="450">
+            <Group name="g_digital_seconds" x="0" y="0" width="450" height="450" alpha="255">
+                <Transform target="alpha" value='[CONFIGURATION.show_seconds] == "TRUE" ? 255 : 0' />
                 <PartText x="150" y="328" width="150" height="50">
                     <Text align="CENTER">
                         <Font family="SYNC_TO_DEVICE" size="32" color="#FFFFFF"><Template>.%s<Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 86.4) / 0.864))' /></Template></Font>
                     </Text>
                 </PartText>
             </Group>
+        </Group>
+
+        <Group name="g_standard_time" x="0" y="0" width="450" height="450" alpha="0">
+            <Transform target="alpha" value='[CONFIGURATION.show_standard_time] == "TRUE" ? 255 : 0' />
+            <PartText x="68" y="213" width="50" height="24">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="14" color="#AAAAAA"><Template>%s:%s<Parameter expression='numberFormat("00", [HOUR_0_23])' /><Parameter expression='numberFormat("00", [MINUTE])' /></Template></Font>
+                </Text>
+            </PartText>
         </Group>
     </Scene>
 </WatchFace>

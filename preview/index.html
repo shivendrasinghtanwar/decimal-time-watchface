@@ -175,8 +175,16 @@
     <g id="g_digital">
       <text id="txt_hm" x="225" y="320" text-anchor="middle"
             font-size="56" fill="#FFFFFF" font-family="sans-serif">00:00</text>
-      <text id="txt_s" x="225" y="362" text-anchor="middle"
-            font-size="32" fill="#FFFFFF" font-family="sans-serif">.00</text>
+      <g id="g_digital_seconds">
+        <text id="txt_s" x="225" y="362" text-anchor="middle"
+              font-size="32" fill="#FFFFFF" font-family="sans-serif">.00</text>
+      </g>
+    </g>
+
+    <!-- g_standard_time -->
+    <g id="g_standard_time">
+      <text id="txt_standard" x="93" y="229" text-anchor="middle"
+            font-size="14" fill="#AAAAAA" font-family="sans-serif">00:00</text>
     </g>
   </svg>
 
@@ -187,6 +195,10 @@
   </div>
   <div class="controls">
     <button id="ambient-toggle" class="ambient-toggle">Enter Ambient</button>
+  </div>
+  <div class="controls">
+    <button id="seconds-toggle" class="ambient-toggle active">Show Seconds</button>
+    <button id="standard-toggle" class="ambient-toggle">Standard Time</button>
   </div>
   <div class="note">
     10 decimal hours/day · 100 decimal minutes/hour · 100 decimal seconds/minute.
@@ -209,6 +221,11 @@
   const txtHM = document.getElementById("txt_hm");
   const txtS = document.getElementById("txt_s");
   const txtDate = document.getElementById("txt_date");
+  const gDigitalSeconds = document.getElementById("g_digital_seconds");
+  const gStandardTime = document.getElementById("g_standard_time");
+  const txtStandard = document.getElementById("txt_standard");
+  let showSeconds = true;
+  let showStandardTime = false;
 
   function pad2(n) {
     return n.toString().padStart(2, "0");
@@ -217,6 +234,9 @@
   function applyVisibility() {
     gHands.style.opacity = layoutStyle !== "DIGITAL" ? 1 : 0;
     gDigital.style.opacity = layoutStyle !== "ANALOG" ? 1 : 0;
+    secondHand.style.display = showSeconds ? "" : "none";
+    gDigitalSeconds.style.display = showSeconds ? "" : "none";
+    gStandardTime.style.display = showStandardTime ? "" : "none";
   }
 
   function tick() {
@@ -242,6 +262,8 @@
     const dayAbbr = now.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
     txtDate.textContent = `${dayAbbr} ${now.getDate()}`;
 
+    txtStandard.textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+
     requestAnimationFrame(tick);
   }
 
@@ -263,6 +285,20 @@
   const minuteLume = document.getElementById("hand_minute_lume");
   const ambientBtn = document.getElementById("ambient-toggle");
   let ambient = false;
+
+  const secondsBtn = document.getElementById("seconds-toggle");
+  secondsBtn.addEventListener("click", () => {
+    showSeconds = !showSeconds;
+    secondsBtn.classList.toggle("active", showSeconds);
+    applyVisibility();
+  });
+
+  const standardBtn = document.getElementById("standard-toggle");
+  standardBtn.addEventListener("click", () => {
+    showStandardTime = !showStandardTime;
+    standardBtn.classList.toggle("active", showStandardTime);
+    applyVisibility();
+  });
 
   function applyAmbient() {
     gHourMarkers.style.opacity = ambient ? 0 : 1;
