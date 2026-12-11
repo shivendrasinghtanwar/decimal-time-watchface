@@ -17,6 +17,58 @@ for the full design and
 [`docs/superpowers/plans/2026-12-11-decimal-time-watchface.md`](docs/superpowers/plans/2026-12-11-decimal-time-watchface.md)
 for the implementation plan.
 
+## What is decimal time?
+
+Decimal time divides the day using powers of ten throughout, instead
+of the mix of 24, 60, and 60 we normally use:
+
+- 1 day = **10 decimal hours**
+- 1 decimal hour = **100 decimal minutes**
+- 1 decimal minute = **100 decimal seconds**
+
+That's 100,000 decimal seconds in a day, versus 86,400 standard
+seconds — so the units don't line up 1:1 with the ones on a normal
+clock:
+
+| Decimal unit | Equal to (standard time) |
+|---|---|
+| 1 decimal hour | 2.4 standard hours (144 standard minutes) |
+| 1 decimal minute | 1.44 standard minutes (86.4 standard seconds) |
+| 1 decimal second | 0.864 standard seconds |
+
+Midnight is still `0.00.00`, but noon — the middle of the day — falls
+at exactly `5.00.00` decimal, since 10 decimal hours span the full 24
+standard hours and noon is halfway through the day either way.
+
+### A bit of history
+
+This isn't a new idea invented for this app. France actually tried to
+make this the law of the land during the French Revolution, as part
+of the same rationalizing push that gave the world the metric system.
+The French Republican government officially adopted decimal time on
+24 November 1793, and for a while it was mandatory: clockmakers
+produced real decimal clocks and watches (some with both a decimal
+dial and a small standard-time dial together — a few survive today in
+museums, including the Musée Carnavalet in Paris), and official
+documents were dated and timed using it.
+
+It didn't last. Manufacturing enough decimal clocks and retraining
+everyone's sense of time proved impractical, and the public largely
+ignored it in favor of the clocks they already had. Mandatory use was
+suspended on 7 April 1795 (18 Germinal, Year III, in the Revolutionary
+calendar itself), and decimal time quietly faded out along with it,
+though it was never formally abolished outright.
+
+Decimal time has come back as a hobbyist curiosity ever since —
+there's no practical case for switching modern life over to it, but
+the clean math (everything in powers of ten, like the rest of the
+metric system) has kept it appealing to tinkerers. This watch face is
+exactly that: a fun, working revival of the French Revolutionary
+system on a modern smartwatch, not a serious proposal to replace your
+normal clock. That's also why it shows standard time alongside it —
+decimal time here is a feature to enjoy, not a replacement to adapt
+to.
+
 ## Features
 
 - Analog hands showing decimal time (10 decimal hours/rotation), with
