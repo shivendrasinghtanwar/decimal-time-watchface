@@ -369,36 +369,56 @@
         </Group>
 
         <Group name="g_hour_markers" x="0" y="0" width="450" height="450">
-            <PartText x="185" y="32" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[X]]></Font></Text>
-            </PartText>
-            <PartText x="284" y="64" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[I]]></Font></Text>
-            </PartText>
-            <PartText x="345" y="148" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[II]]></Font></Text>
-            </PartText>
-            <PartText x="345" y="252" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[III]]></Font></Text>
-            </PartText>
-            <PartText x="284" y="336" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[IV]]></Font></Text>
-            </PartText>
-            <PartText x="185" y="368" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[V]]></Font></Text>
-            </PartText>
-            <PartText x="86" y="336" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VI]]></Font></Text>
-            </PartText>
-            <PartText x="25" y="252" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VII]]></Font></Text>
-            </PartText>
-            <PartText x="25" y="148" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VIII]]></Font></Text>
-            </PartText>
-            <PartText x="86" y="64" width="80" height="50">
-                <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[IX]]></Font></Text>
-            </PartText>
+            <Group name="g_hm_0" x="185" y="32" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="0">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[X]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_1" x="284" y="64" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="36">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[I]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_2" x="345" y="148" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="72">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[II]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_3" x="345" y="252" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="108">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[III]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_4" x="284" y="336" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="144">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[IV]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_5" x="185" y="368" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="0">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[V]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_6" x="86" y="336" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="216">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VI]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_7" x="25" y="252" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="252">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VII]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_8" x="25" y="148" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="288">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[VIII]]></Font></Text>
+                </PartText>
+            </Group>
+            <Group name="g_hm_9" x="86" y="64" width="80" height="50" pivotX="0.5" pivotY="0.5" angle="324">
+                <PartText x="0" y="0" width="80" height="50">
+                    <Text align="CENTER"><Font family="cinzel" size="30" color="#EEEEEE"><![CDATA[IX]]></Font></Text>
+                </PartText>
+            </Group>
         </Group>
 
         <Group name="g_hands" x="0" y="0" width="450" height="450">
