@@ -1,3 +1,16 @@
 <resources>
     <string name="watch_face_name">Decimal Time</string>
+
+    <string name="config_layout_style">Layout</string>
+    <string name="config_layout_style_analog">Analog</string>
+    <string name="config_layout_style_digital">Digital</string>
+    <string name="config_layout_style_both">Both</string>
+
+    <string name="config_show_seconds">Show Seconds</string>
+    <string name="config_show_standard_time">Standard Time</string>
+
+    <string name="config_color_theme">Color Theme</string>
+    <string name="config_color_theme_classic">Classic</string>
+    <string name="config_color_theme_ocean">Ocean</string>
+    <string name="config_color_theme_slate">Slate</string>
 </resources>

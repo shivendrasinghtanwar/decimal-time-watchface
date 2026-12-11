@@ -1,16 +1,16 @@
 <WatchFace width="450" height="450">
     <UserConfigurations>
-        <ListConfiguration id="layout_style" displayName="Layout" defaultValue="ANALOG">
-            <ListOption id="ANALOG" displayName="Analog" />
-            <ListOption id="DIGITAL" displayName="Digital" />
-            <ListOption id="BOTH" displayName="Both" />
+        <ListConfiguration id="layout_style" displayName="@string/config_layout_style" defaultValue="ANALOG">
+            <ListOption id="ANALOG" displayName="@string/config_layout_style_analog" />
+            <ListOption id="DIGITAL" displayName="@string/config_layout_style_digital" />
+            <ListOption id="BOTH" displayName="@string/config_layout_style_both" />
         </ListConfiguration>
-        <BooleanConfiguration id="show_seconds" displayName="Show Seconds" defaultValue="TRUE" />
-        <BooleanConfiguration id="show_standard_time" displayName="Standard Time" defaultValue="FALSE" />
-        <ColorConfiguration id="color_theme" displayName="Color Theme" defaultValue="0">
-            <ColorOption id="0" displayName="Classic" colors="#101010 #FFFFFF #FF4444" />
-            <ColorOption id="1" displayName="Ocean" colors="#0A1A24 #CFEFFF #00BCD4" />
-            <ColorOption id="2" displayName="Slate" colors="#1C1C1C #E0E0E0 #9E9E9E" />
+        <BooleanConfiguration id="show_seconds" displayName="@string/config_show_seconds" defaultValue="TRUE" />
+        <BooleanConfiguration id="show_standard_time" displayName="@string/config_show_standard_time" defaultValue="FALSE" />
+        <ColorConfiguration id="color_theme" displayName="@string/config_color_theme" defaultValue="0">
+            <ColorOption id="0" displayName="@string/config_color_theme_classic" colors="#101010 #FFFFFF #FF4444" />
+            <ColorOption id="1" displayName="@string/config_color_theme_ocean" colors="#0A1A24 #CFEFFF #00BCD4" />
+            <ColorOption id="2" displayName="@string/config_color_theme_slate" colors="#1C1C1C #E0E0E0 #9E9E9E" />
         </ColorConfiguration>
     </UserConfigurations>
     <Scene backgroundColor="#000000">
