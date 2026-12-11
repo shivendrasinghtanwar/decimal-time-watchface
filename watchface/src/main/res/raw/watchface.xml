@@ -15,14 +15,26 @@
     </UserConfigurations>
     <Scene backgroundColor="#000000">
         <Group name="g_background" x="0" y="0" width="450" height="450">
-            <PartDraw x="0" y="0" width="450" height="450">
-                <Rectangle x="0" y="0" width="450" height="450">
-                    <Fill color="[CONFIGURATION.color_theme.0]" />
-                </Rectangle>
-            </PartDraw>
+            <Group name="g_background_active" x="0" y="0" width="450" height="450" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Rectangle x="0" y="0" width="450" height="450">
+                        <Fill color="[CONFIGURATION.color_theme.0]" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
+            <Group name="g_background_ambient" x="0" y="0" width="450" height="450" alpha="0">
+                <Variant mode="AMBIENT" target="alpha" value="255" />
+                <PartDraw x="0" y="0" width="450" height="450">
+                    <Rectangle x="0" y="0" width="450" height="450">
+                        <Fill color="#000000" />
+                    </Rectangle>
+                </PartDraw>
+            </Group>
         </Group>
 
         <Group name="g_minute_ticks" x="0" y="0" width="450" height="450">
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <Group name="g_tick_0" x="223" y="10" width="4" height="215" pivotX="0.5" pivotY="1.0" angle="0.0">
                 <PartDraw x="0" y="0" width="4" height="16">
                     <Rectangle x="0" y="0" width="4" height="16">
@@ -460,7 +472,6 @@
         </Group>
 
         <Group name="g_date_window" x="0" y="0" width="450" height="450" alpha="255">
-            <Variant mode="AMBIENT" target="alpha" value="0" />
             <PartDraw x="329" y="211" width="56" height="28">
                 <RoundRectangle x="0" y="0" width="56" height="28" cornerRadiusX="4" cornerRadiusY="4">
                     <Fill color="[CONFIGURATION.color_theme.2]" />
@@ -566,15 +577,27 @@
         </Group>
 
         <Group name="g_hub" x="217" y="217" width="16" height="16">
-            <PartDraw x="0" y="0" width="16" height="16">
-                <Ellipse x="0" y="0" width="16" height="16">
-                    <Fill color="[CONFIGURATION.color_theme.2]" />
-                </Ellipse>
-            </PartDraw>
+            <Group name="g_hub_active" x="0" y="0" width="16" height="16" alpha="255">
+                <Variant mode="AMBIENT" target="alpha" value="0" />
+                <PartDraw x="0" y="0" width="16" height="16">
+                    <Ellipse x="0" y="0" width="16" height="16">
+                        <Fill color="[CONFIGURATION.color_theme.2]" />
+                    </Ellipse>
+                </PartDraw>
+            </Group>
+            <Group name="g_hub_ambient" x="0" y="0" width="16" height="16" alpha="0">
+                <Variant mode="AMBIENT" target="alpha" value="255" />
+                <PartDraw x="0" y="0" width="16" height="16">
+                    <Ellipse x="0" y="0" width="16" height="16">
+                        <Fill color="[CONFIGURATION.color_theme.1]" />
+                    </Ellipse>
+                </PartDraw>
+            </Group>
         </Group>
 
         <Group name="g_digital" x="0" y="0" width="450" height="450">
             <Transform target="alpha" value='[CONFIGURATION.layout_style] != "ANALOG" ? 255 : 0' />
+            <Variant mode="AMBIENT" target="alpha" value='[CONFIGURATION.layout_style] == "DIGITAL" ? 255 : 0' />
 
             <PartText x="75" y="268" width="300" height="80">
                 <Text align="CENTER">
@@ -584,6 +607,7 @@
 
             <Group name="g_digital_seconds" x="0" y="0" width="450" height="450" alpha="255">
                 <Transform target="alpha" value='[CONFIGURATION.show_seconds] == "TRUE" ? 255 : 0' />
+                <Variant mode="AMBIENT" target="alpha" value="0" />
                 <PartText x="150" y="328" width="150" height="50">
                     <Text align="CENTER">
                         <Font family="SYNC_TO_DEVICE" size="32" color="[CONFIGURATION.color_theme.1]"><Template>.%s<Parameter expression='numberFormat("00", floor(([SECONDS_IN_DAY] % 86.4) / 0.864))' /></Template></Font>
@@ -594,6 +618,7 @@
 
         <Group name="g_standard_time" x="0" y="0" width="450" height="450" alpha="0">
             <Transform target="alpha" value='[CONFIGURATION.show_standard_time] == "TRUE" ? 255 : 0' />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
             <PartText x="58" y="213" width="70" height="24">
                 <Text align="CENTER">
                     <Font family="SYNC_TO_DEVICE" size="14" color="#AAAAAA"><Template>%s:%s %s<Parameter expression="[HOUR_1_12_Z]" /><Parameter expression="[MINUTE_Z]" /><Parameter expression="[AMPM_STRING_SHORT]" /></Template></Font>
