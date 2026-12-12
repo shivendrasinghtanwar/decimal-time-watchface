@@ -5,6 +5,16 @@
             <ListOption id="DIGITAL" displayName="@string/config_layout_style_digital" />
             <ListOption id="BOTH" displayName="@string/config_layout_style_both" />
         </ListConfiguration>
+        <ListConfiguration id="hand_style" displayName="@string/config_hand_style" defaultValue="BATON">
+            <ListOption id="BATON" displayName="@string/config_hand_style_baton" />
+            <ListOption id="FACET" displayName="@string/config_hand_style_facet" />
+            <ListOption id="CHAMFER" displayName="@string/config_hand_style_chamfer" />
+            <ListOption id="DIVE" displayName="@string/config_hand_style_dive" />
+        </ListConfiguration>
+        <ListConfiguration id="hand_color" displayName="@string/config_hand_color" defaultValue="SILVER">
+            <ListOption id="SILVER" displayName="@string/config_hand_color_silver" />
+            <ListOption id="GOLD" displayName="@string/config_hand_color_gold" />
+        </ListConfiguration>
         <BooleanConfiguration id="show_seconds" displayName="@string/config_show_seconds" defaultValue="TRUE" />
         <BooleanConfiguration id="show_standard_time" displayName="@string/config_show_standard_time" defaultValue="TRUE" />
         <BooleanConfiguration id="time_format_24h" displayName="@string/config_time_format_24h" defaultValue="FALSE" />
@@ -610,59 +620,107 @@
         <Group name="g_hands" x="0" y="0" width="450" height="450">
             <Transform target="alpha" value='[CONFIGURATION.layout_style] != "DIGITAL" ? 255 : 0' />
 
-            <Group name="g_hand_hour" x="218" y="105" width="14" height="136" pivotX="0.5" pivotY="0.882353">
+            <Group name="g_hand_hour" x="214" y="105" width="22" height="136" pivotX="0.5" pivotY="0.882353">
                 <Transform target="angle" value="[SECONDS_IN_DAY] / 86400 * 360" />
-                <Group name="g_hand_hour_blade_active" x="0" y="0" width="14" height="136" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <PartDraw x="0" y="0" width="14" height="136">
-                        <RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3">
-                            <Fill color="[CONFIGURATION.color_theme.1]" />
-                        </RoundRectangle>
-                    </PartDraw>
+                <Group name="g_hour_baton" x="0" y="0" width="22" height="136" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "BATON" ? 255 : 0' />
+                    <Group name="g_hand_hour_blade_active" x="4" y="0" width="14" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="0" y="0" width="14" height="136"><RoundRectangle x="0" y="0" width="14" height="136" cornerRadiusX="3" cornerRadiusY="3"><Fill color="[CONFIGURATION.color_theme.1]" /></RoundRectangle></PartDraw>
+                    </Group>
+                    <Group name="g_hand_hour_lume_active" x="9" y="26" width="4" height="76" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="0" y="0" width="4" height="76"><RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2"><Fill color="[CONFIGURATION.color_theme.0]" /></RoundRectangle></PartDraw>
+                    </Group>
+                    <Group name="g_hand_hour_lume_ambient" x="9" y="26" width="4" height="76" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartDraw x="0" y="0" width="4" height="76"><RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2"><Fill color="[CONFIGURATION.color_theme.1]" /></RoundRectangle></PartDraw>
+                    </Group>
                 </Group>
-                <Group name="g_hand_hour_lume_active" x="5" y="26" width="4" height="76" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <PartDraw x="0" y="0" width="4" height="76">
-                        <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="[CONFIGURATION.color_theme.0]" />
-                        </RoundRectangle>
-                    </PartDraw>
+                <Group name="g_hour_facet" x="0" y="0" width="22" height="136" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "FACET" ? 255 : 0' />
+                    <Group name="g_hour_facet_silver" x="0" y="0" width="22" height="136" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
+                        <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_facet_silver" /></PartImage>
+                    </Group>
+                    <Group name="g_hour_facet_gold" x="0" y="0" width="22" height="136" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
+                        <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_facet_gold" /></PartImage>
+                    </Group>
                 </Group>
-                <Group name="g_hand_hour_lume_ambient" x="5" y="26" width="4" height="76" alpha="0">
-                    <Variant mode="AMBIENT" target="alpha" value="255" />
-                    <PartDraw x="0" y="0" width="4" height="76">
-                        <RoundRectangle x="0" y="0" width="4" height="76" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="[CONFIGURATION.color_theme.1]" />
-                        </RoundRectangle>
-                    </PartDraw>
+                <Group name="g_hour_chamfer" x="0" y="0" width="22" height="136" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "CHAMFER" ? 255 : 0' />
+                    <Group name="g_hour_chamfer_silver" x="0" y="0" width="22" height="136" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
+                        <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_chamfer_silver" /></PartImage>
+                    </Group>
+                    <Group name="g_hour_chamfer_gold" x="0" y="0" width="22" height="136" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
+                        <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_chamfer_gold" /></PartImage>
+                    </Group>
+                </Group>
+                <Group name="g_hour_dive" x="0" y="0" width="22" height="136" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "DIVE" ? 255 : 0' />
+                    <Group name="g_hour_dive_silver" x="0" y="0" width="22" height="136" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
+                        <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_dive_silver" /></PartImage>
+                    </Group>
+                    <Group name="g_hour_dive_gold" x="0" y="0" width="22" height="136" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
+                        <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_dive_gold" /></PartImage>
+                    </Group>
                 </Group>
             </Group>
 
-            <Group name="g_hand_minute" x="220" y="53" width="9" height="192" pivotX="0.5" pivotY="0.895833">
+            <Group name="g_hand_minute" x="217" y="53" width="16" height="192" pivotX="0.5" pivotY="0.895833">
                 <Transform target="angle" value="([SECONDS_IN_DAY] % 8640) / 8640 * 360" />
-                <Group name="g_hand_minute_blade_active" x="0" y="0" width="9" height="192" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <PartDraw x="0" y="0" width="9" height="192">
-                        <RoundRectangle x="0" y="0" width="9" height="192" cornerRadiusX="2" cornerRadiusY="2">
-                            <Fill color="[CONFIGURATION.color_theme.1]" />
-                        </RoundRectangle>
-                    </PartDraw>
+                <Group name="g_minute_baton" x="0" y="0" width="16" height="192" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "BATON" ? 255 : 0' />
+                    <Group name="g_hand_minute_blade_active" x="3" y="0" width="10" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="0" y="0" width="10" height="192"><RoundRectangle x="0.5" y="0" width="9.0" height="192" cornerRadiusX="2" cornerRadiusY="2"><Fill color="[CONFIGURATION.color_theme.1]" /></RoundRectangle></PartDraw>
+                    </Group>
+                    <Group name="g_hand_minute_lume_active" x="6" y="20" width="4" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
+                        <PartDraw x="0" y="0" width="4" height="136"><RoundRectangle x="0.5" y="0" width="3.0" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5"><Fill color="[CONFIGURATION.color_theme.0]" /></RoundRectangle></PartDraw>
+                    </Group>
+                    <Group name="g_hand_minute_lume_ambient" x="6" y="20" width="4" height="136" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartDraw x="0" y="0" width="4" height="136"><RoundRectangle x="0.5" y="0" width="3.0" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5"><Fill color="[CONFIGURATION.color_theme.1]" /></RoundRectangle></PartDraw>
+                    </Group>
                 </Group>
-                <Group name="g_hand_minute_lume_active" x="3" y="20" width="3" height="136" alpha="255">
-                    <Variant mode="AMBIENT" target="alpha" value="0" />
-                    <PartDraw x="0" y="0" width="3" height="136">
-                        <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                            <Fill color="[CONFIGURATION.color_theme.0]" />
-                        </RoundRectangle>
-                    </PartDraw>
+                <Group name="g_minute_facet" x="0" y="0" width="16" height="192" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "FACET" ? 255 : 0' />
+                    <Group name="g_minute_facet_silver" x="0" y="0" width="16" height="192" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
+                        <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_facet_silver" /></PartImage>
+                    </Group>
+                    <Group name="g_minute_facet_gold" x="0" y="0" width="16" height="192" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
+                        <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_facet_gold" /></PartImage>
+                    </Group>
                 </Group>
-                <Group name="g_hand_minute_lume_ambient" x="3" y="20" width="3" height="136" alpha="0">
-                    <Variant mode="AMBIENT" target="alpha" value="255" />
-                    <PartDraw x="0" y="0" width="3" height="136">
-                        <RoundRectangle x="0" y="0" width="3" height="136" cornerRadiusX="1.5" cornerRadiusY="1.5">
-                            <Fill color="[CONFIGURATION.color_theme.1]" />
-                        </RoundRectangle>
-                    </PartDraw>
+                <Group name="g_minute_chamfer" x="0" y="0" width="16" height="192" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "CHAMFER" ? 255 : 0' />
+                    <Group name="g_minute_chamfer_silver" x="0" y="0" width="16" height="192" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
+                        <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_chamfer_silver" /></PartImage>
+                    </Group>
+                    <Group name="g_minute_chamfer_gold" x="0" y="0" width="16" height="192" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
+                        <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_chamfer_gold" /></PartImage>
+                    </Group>
+                </Group>
+                <Group name="g_minute_dive" x="0" y="0" width="16" height="192" alpha="255">
+                    <Transform target="alpha" value='[CONFIGURATION.hand_style] == "DIVE" ? 255 : 0' />
+                    <Group name="g_minute_dive_silver" x="0" y="0" width="16" height="192" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
+                        <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_dive_silver" /></PartImage>
+                    </Group>
+                    <Group name="g_minute_dive_gold" x="0" y="0" width="16" height="192" alpha="255">
+                        <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
+                        <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_dive_gold" /></PartImage>
+                    </Group>
                 </Group>
             </Group>
 

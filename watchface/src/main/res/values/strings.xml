@@ -6,6 +6,15 @@
     <string name="config_layout_style_digital">Digital</string>
     <string name="config_layout_style_both">Both</string>
 
+    <string name="config_hand_style">Hands</string>
+    <string name="config_hand_style_baton">Baton</string>
+    <string name="config_hand_style_facet">Faceted Sword</string>
+    <string name="config_hand_style_chamfer">Chamfer Sword</string>
+    <string name="config_hand_style_dive">Dive Sword</string>
+    <string name="config_hand_color">Sword Colour</string>
+    <string name="config_hand_color_silver">Silver</string>
+    <string name="config_hand_color_gold">Gold</string>
+
     <string name="config_show_seconds">Show Seconds</string>
     <string name="config_show_standard_time">Standard Time</string>
     <string name="config_time_format_24h">24-Hour Format</string>
