@@ -568,6 +568,45 @@
             </PartText>
         </Group>
 
+        <Group name="g_standard_time" x="0" y="0" width="450" height="450" alpha="0">
+            <Transform target="alpha" value='[CONFIGURATION.show_standard_time] == "TRUE" ? 255 : 0' />
+            <Variant mode="AMBIENT" target="alpha" value="0" />
+            <PartDraw x="65" y="211" width="56" height="28">
+                <RoundRectangle x="0" y="0" width="56" height="28" cornerRadiusX="4" cornerRadiusY="4">
+                    <Fill color="[CONFIGURATION.color_theme.2]" />
+                </RoundRectangle>
+            </PartDraw>
+            <PartDraw x="67" y="213" width="52" height="24">
+                <RoundRectangle x="0" y="0" width="52" height="24" cornerRadiusX="3" cornerRadiusY="3">
+                    <Fill color="#000000" />
+                </RoundRectangle>
+            </PartDraw>
+            <PartDraw x="92" y="213" width="2" height="24">
+                <Rectangle x="0" y="0" width="2" height="24">
+                    <Fill color="#383838">
+                        <LinearGradient startX="1" startY="0" endX="1" endY="24" colors="#000000 #2C2C2C #444444 #2C2C2C #000000" positions="0 0.25 0.5 0.75 1.0" />
+                    </Fill>
+                </Rectangle>
+            </PartDraw>
+            <PartText x="67" y="211" width="25" height="28" alpha="255">
+                <Transform target="alpha" value='[CONFIGURATION.time_format_24h] == "TRUE" ? 0 : 255' />
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Font>
+                </Text>
+            </PartText>
+            <PartText x="67" y="211" width="25" height="28" alpha="0">
+                <Transform target="alpha" value='[CONFIGURATION.time_format_24h] == "TRUE" ? 255 : 0' />
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Font>
+                </Text>
+            </PartText>
+            <PartText x="94" y="211" width="25" height="28">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Font>
+                </Text>
+            </PartText>
+        </Group>
+
         <Group name="g_hands" x="0" y="0" width="450" height="450">
             <Transform target="alpha" value='[CONFIGURATION.layout_style] != "DIGITAL" ? 255 : 0' />
 
@@ -679,43 +718,5 @@
             </Group>
         </Group>
 
-        <Group name="g_standard_time" x="0" y="0" width="450" height="450" alpha="0">
-            <Transform target="alpha" value='[CONFIGURATION.show_standard_time] == "TRUE" ? 255 : 0' />
-            <Variant mode="AMBIENT" target="alpha" value="0" />
-            <PartDraw x="65" y="211" width="56" height="28">
-                <RoundRectangle x="0" y="0" width="56" height="28" cornerRadiusX="4" cornerRadiusY="4">
-                    <Fill color="[CONFIGURATION.color_theme.2]" />
-                </RoundRectangle>
-            </PartDraw>
-            <PartDraw x="67" y="213" width="52" height="24">
-                <RoundRectangle x="0" y="0" width="52" height="24" cornerRadiusX="3" cornerRadiusY="3">
-                    <Fill color="#000000" />
-                </RoundRectangle>
-            </PartDraw>
-            <PartDraw x="92" y="213" width="2" height="24">
-                <Rectangle x="0" y="0" width="2" height="24">
-                    <Fill color="#383838">
-                        <LinearGradient startX="1" startY="0" endX="1" endY="24" colors="#000000 #2C2C2C #444444 #2C2C2C #000000" positions="0 0.25 0.5 0.75 1.0" />
-                    </Fill>
-                </Rectangle>
-            </PartDraw>
-            <PartText x="67" y="211" width="25" height="28" alpha="255">
-                <Transform target="alpha" value='[CONFIGURATION.time_format_24h] == "TRUE" ? 0 : 255' />
-                <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s<Parameter expression="[HOUR_1_12_Z]" /></Template></Font>
-                </Text>
-            </PartText>
-            <PartText x="67" y="211" width="25" height="28" alpha="0">
-                <Transform target="alpha" value='[CONFIGURATION.time_format_24h] == "TRUE" ? 255 : 0' />
-                <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s<Parameter expression="[HOUR_0_23_Z]" /></Template></Font>
-                </Text>
-            </PartText>
-            <PartText x="94" y="211" width="25" height="28">
-                <Text align="CENTER">
-                    <Font family="SYNC_TO_DEVICE" size="14" color="[CONFIGURATION.color_theme.1]"><Template>%s<Parameter expression="[MINUTE_Z]" /></Template></Font>
-                </Text>
-            </PartText>
-        </Group>
     </Scene>
 </WatchFace>
