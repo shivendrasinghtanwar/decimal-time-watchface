@@ -640,34 +640,52 @@
                 <Group name="g_hour_facet" x="0" y="0" width="22" height="136" alpha="255">
                     <Transform target="alpha" value='[CONFIGURATION.hand_style] == "FACET" ? 255 : 0' />
                     <Group name="g_hour_facet_silver" x="0" y="0" width="22" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
                         <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_facet_silver" /></PartImage>
                     </Group>
                     <Group name="g_hour_facet_gold" x="0" y="0" width="22" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
                         <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_facet_gold" /></PartImage>
+                    </Group>
+                    <Group name="g_hour_facet_lume_ambient" x="0" y="0" width="22" height="136" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartImage x="0" y="0" width="22" height="136" tintColor="[CONFIGURATION.color_theme.1]"><Image resource="hand_hour_facet_lume" /></PartImage>
                     </Group>
                 </Group>
                 <Group name="g_hour_chamfer" x="0" y="0" width="22" height="136" alpha="255">
                     <Transform target="alpha" value='[CONFIGURATION.hand_style] == "CHAMFER" ? 255 : 0' />
                     <Group name="g_hour_chamfer_silver" x="0" y="0" width="22" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
                         <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_chamfer_silver" /></PartImage>
                     </Group>
                     <Group name="g_hour_chamfer_gold" x="0" y="0" width="22" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
                         <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_chamfer_gold" /></PartImage>
+                    </Group>
+                    <Group name="g_hour_chamfer_lume_ambient" x="0" y="0" width="22" height="136" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartImage x="0" y="0" width="22" height="136" tintColor="[CONFIGURATION.color_theme.1]"><Image resource="hand_hour_chamfer_lume" /></PartImage>
                     </Group>
                 </Group>
                 <Group name="g_hour_dive" x="0" y="0" width="22" height="136" alpha="255">
                     <Transform target="alpha" value='[CONFIGURATION.hand_style] == "DIVE" ? 255 : 0' />
                     <Group name="g_hour_dive_silver" x="0" y="0" width="22" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
                         <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_dive_silver" /></PartImage>
                     </Group>
                     <Group name="g_hour_dive_gold" x="0" y="0" width="22" height="136" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
                         <PartImage x="0" y="0" width="22" height="136"><Image resource="hand_hour_dive_gold" /></PartImage>
+                    </Group>
+                    <Group name="g_hour_dive_lume_ambient" x="0" y="0" width="22" height="136" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartImage x="0" y="0" width="22" height="136" tintColor="[CONFIGURATION.color_theme.1]"><Image resource="hand_hour_dive_lume" /></PartImage>
                     </Group>
                 </Group>
             </Group>
@@ -692,34 +710,52 @@
                 <Group name="g_minute_facet" x="0" y="0" width="16" height="192" alpha="255">
                     <Transform target="alpha" value='[CONFIGURATION.hand_style] == "FACET" ? 255 : 0' />
                     <Group name="g_minute_facet_silver" x="0" y="0" width="16" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
                         <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_facet_silver" /></PartImage>
                     </Group>
                     <Group name="g_minute_facet_gold" x="0" y="0" width="16" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
                         <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_facet_gold" /></PartImage>
+                    </Group>
+                    <Group name="g_minute_facet_lume_ambient" x="0" y="0" width="16" height="192" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartImage x="0" y="0" width="16" height="192" tintColor="[CONFIGURATION.color_theme.1]"><Image resource="hand_minute_facet_lume" /></PartImage>
                     </Group>
                 </Group>
                 <Group name="g_minute_chamfer" x="0" y="0" width="16" height="192" alpha="255">
                     <Transform target="alpha" value='[CONFIGURATION.hand_style] == "CHAMFER" ? 255 : 0' />
                     <Group name="g_minute_chamfer_silver" x="0" y="0" width="16" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
                         <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_chamfer_silver" /></PartImage>
                     </Group>
                     <Group name="g_minute_chamfer_gold" x="0" y="0" width="16" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
                         <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_chamfer_gold" /></PartImage>
+                    </Group>
+                    <Group name="g_minute_chamfer_lume_ambient" x="0" y="0" width="16" height="192" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartImage x="0" y="0" width="16" height="192" tintColor="[CONFIGURATION.color_theme.1]"><Image resource="hand_minute_chamfer_lume" /></PartImage>
                     </Group>
                 </Group>
                 <Group name="g_minute_dive" x="0" y="0" width="16" height="192" alpha="255">
                     <Transform target="alpha" value='[CONFIGURATION.hand_style] == "DIVE" ? 255 : 0' />
                     <Group name="g_minute_dive_silver" x="0" y="0" width="16" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 0 : 255' />
                         <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_dive_silver" /></PartImage>
                     </Group>
                     <Group name="g_minute_dive_gold" x="0" y="0" width="16" height="192" alpha="255">
+                        <Variant mode="AMBIENT" target="alpha" value="0" />
                         <Transform target="alpha" value='[CONFIGURATION.hand_color] == "GOLD" ? 255 : 0' />
                         <PartImage x="0" y="0" width="16" height="192"><Image resource="hand_minute_dive_gold" /></PartImage>
+                    </Group>
+                    <Group name="g_minute_dive_lume_ambient" x="0" y="0" width="16" height="192" alpha="0">
+                        <Variant mode="AMBIENT" target="alpha" value="255" />
+                        <PartImage x="0" y="0" width="16" height="192" tintColor="[CONFIGURATION.color_theme.1]"><Image resource="hand_minute_dive_lume" /></PartImage>
                     </Group>
                 </Group>
             </Group>
